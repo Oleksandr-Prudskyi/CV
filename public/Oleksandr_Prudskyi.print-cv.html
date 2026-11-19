@@ -75,31 +75,79 @@
       }
 
       header.cv-header {
+        --photo-w: 150px;
+        --photo-h: 200px;
+        position: relative;
         display: flex;
         flex-direction: column;
+        justify-content: center;
+        /* name, birth date and contacts centered in the space left of the photo */
+        align-items: center;
+        text-align: center;
         gap: 4px;
+        /* the first section starts below the photo */
+        min-height: calc(var(--photo-h) + 6px);
+        padding-right: calc(var(--photo-w) + 14px);
+      }
+
+      .cv-photo {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: var(--photo-w);
+        height: var(--photo-h);
+        object-fit: cover;
+        border-radius: 3px;
       }
 
       h1 {
-        font-size: 35px;
+        font-size: 44px;
         letter-spacing: 0.4px;
       }
 
-      .contact-line {
+      .birth-date {
         font-size: 15px;
-        line-height: 1.4;
-        display: flex;
-        justify-content: center;
-        align-items: baseline;
-        gap: 32px;
-        flex-wrap: wrap;
+        margin-bottom: 10px;
       }
 
+      /* contacts: left-aligned, indented like the section text below */
+      .contact-line {
+        font-size: 15px;
+        line-height: 1.5;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        text-align: left;
+        padding-left: 24px;
+        gap: 3px;
+      }
+
+      /* monochrome contact icons in a fixed column so the text lines up */
+      .contact-line .ci {
+        display: inline-block;
+        width: 20px;
+        margin-right: 6px;
+        text-align: center;
+        font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+        font-variant-emoji: text;
+      }
+
+      /* links (phone, email) look like plain text and turn blue on hover;
+         the icons stay black */
       .contact-line a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .contact-line a:hover,
+      .contact-line a:focus-visible {
         color: #0645ad;
-        text-decoration: underline;
-        text-decoration-thickness: 0.4px;
-        text-underline-offset: 2px;
+      }
+
+      .contact-line a .ci {
+        color: #000;
       }
 
       section {
@@ -188,27 +236,98 @@
     <div class="cv">
     <header class="cv-header">
       <h1>Oleksandr Prudskyi</h1>
+      <p class="birth-date">26.09.1997</p>
       <p class="contact-line">
-        <span>Liberec</span>
-        <span>+420 773 714 660</span>
-        <span>oleksandr.prudskyi@gmail.com</span>
-        <a href="https://cv-oleksandr-prudskyi.vercel.app">cv-oleksandr-prudskyi.vercel.app</a>
+        <span><span class="ci" aria-hidden="true">&#9906;</span>Liberec</span>
+        <a href="tel:+420773714660"><span class="ci" aria-hidden="true">&#128241;&#xFE0E;</span>+420 773 714 660</a>
+        <a href="mailto:oleksandr.prudskyi@gmail.com"><span class="ci" aria-hidden="true">&#64;</span>oleksandr.prudskyi@gmail.com</a>
       </p>
+      <img class="cv-photo" src="img/photo-print.jpg" alt="Oleksandr Prudskyi" width="600" height="800" />
     </header>
 
     <section>
       <h2>O mně</h2>
       <div class="about-list">
-        <p>Pracuji ve výrobě a technické prostředí mi vyhovuje. Mám rád přesnost a poctivou práci.</p>
-        <p>Bavilo mě pracovat s polodrahokamy, sklem a optickými komponenty v mikronové toleranci.</p>
-        <p>Obsluhoval jsem CNC stroje se systémem SIEMENS.</p>
-        <p>Pracoval jsem se softwarem CORS a s měřicími přístroji, kontaktními i bezkontaktními.</p>
-        <p>S plasty pracuji už přes dva roky v sériové výrobě.</p>
-        <p>Průběžnou kontrolu beru jako důležitou část stabilního procesu.</p>
-        <p>Vedle práce se učím IT. Zkouším HTML, CSS a JavaScript a dělám si vlastní malé projekty.</p>
-        <p>AI nástroje mi pomáhají při učení i při rutinních úkolech.</p>
-        <p>Češtinu si pořád zlepšuji a chci se víc naučit anglicky.</p>
-        <p>Rád bych našel místo, kde se budu moct učit od zkušenějších kolegů a postupně se rozvíjet v týmu.</p>
+        <p>Jmenuji se Oleksandr a&nbsp;jsem rád, když mi říkají Saša.</p>
+        <p>Je mi 29 let a&nbsp;jsem Ukrajinec.</p>
+        <p>V&nbsp;České republice žiji už více než pět let a&nbsp;nedávno se mi podařilo získat trvalý pobyt.</p>
+        <p>Pracoval jsem ve výrobě, kde jsem poznal různé materiály, stroje a&nbsp;způsoby práce.</p>
+        <p>Mám zkušenosti s&nbsp;přípravou CNC strojů, měřením a&nbsp;sériovou výrobou.</p>
+        <p>Bavilo mě pracovat se sklem a&nbsp;optickými komponenty, kde byla potřeba precizní práce.</p>
+        <p>Ve volném čase se věnuji samostudiu a&nbsp;baví mě trávit čas s&nbsp;kamarády.</p>
+        <p>Jsem zvědavý na spoustu věcí a&nbsp;rád poznávám nové věci, ať už v&nbsp;práci, nebo v&nbsp;každodenním životě.</p>
+        <p>Hledám příležitost, kde se budu moct učit od ostatních a&nbsp;postupně se rozvíjet.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pracovní zkušenosti</h2>
+      <div class="jobs">
+      <article class="job">
+        <h3>Magna Exteriors (Bohemia) s.r.o.</h3>
+        <p class="job-meta">07/2024 – současnost · <span class="job-role">Operátor výrobních strojů</span></p>
+        <p class="job-desc">
+          Obsluha strojů pro výrobu a zpracování plastových výrobků.
+        </p>
+        <ul>
+          <li>Montáž a kompletace plastových komponentů pro automobilový průmysl</li>
+          <li>Průběžná vizuální kontrola výrobků</li>
+          <li>Popis příčin zastavení strojů a hlášení technických nesouladů</li>
+          <li>Udržování tempa při vysokých výrobních normách a přesčasech</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>asphericon s.r.o.</h3>
+        <p class="job-meta">06/2023 – 06/2024 · <span class="job-role">Dělník ve výrobě – příprava výroby optických komponentů</span></p>
+        <p class="job-desc">
+          Příprava výroby optických čoček na CNC strojích. Práce podle výkresové dokumentace
+          a specifikací zákazníka.
+        </p>
+        <ul>
+          <li>Práce s přesnými CNC stroji při výrobě optických komponentů s mikronovou tolerancí</li>
+          <li>Obsluha softwaru CORS pro přípravu programů broušení a leštění</li>
+          <li>Zadávání parametrů do CNC strojů řízených systémem SIEMENS</li>
+          <li>Přesné měření kontaktními i bezkontaktními přístroji (posuvná měřítka, mikrometry, měřicí sondy)</li>
+          <li>Kalibrace měřicích zařízení</li>
+          <li>Využití interferometrického měření (fringe) pro přesnou kalibraci a korekci strojů</li>
+          <li>Opracování optických čoček s dodržením předepsaných tolerancí</li>
+          <li>Oprava čoček, které nesplňovaly předepsané tolerance</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>PRECIOSA, a. s.</h3>
+        <p class="job-meta">06/2022 – 05/2023 · <span class="job-role">Strojník seřizovač – obsluha obráběcích strojů (kromě dřevoobráběcích)</span></p>
+        <p class="job-desc">
+          Seřizování a obsluha obráběcích strojů při zpracování skla a polodrahokamů.
+        </p>
+        <ul>
+          <li>Kontrola vstupní suroviny (sklo, polodrahokamy) a průběhu procesu od natmelení až po odtmelení</li>
+          <li>Sledování cyklů, časů obrábění a parametrů hotového kusu</li>
+          <li>Kontrola rozměrů a vizuální kontrola povrchu pod mikroskopem</li>
+          <li>Dílčí seřizování strojů, výměna dorazů, centrování čidel a čištění</li>
+          <li>Odstraňování drobných poruch za běhu stroje pro udržení tolerancí</li>
+          <li>Dokumentace závažnějších závad a předání mechanikům a seřizovačům</li>
+          <li>Nastavování parametrů broušení a leštění podle typu výrobku</li>
+          <li>Seřizování tmelicí stanice (rotační bubny, plynové hořáky, domačkovák) a nastavení pracovních cyklů rotační linky</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>LUKOV Plast s. r. o.</h3>
+        <p class="job-meta">08/2021 – 05/2022 · <span class="job-role">Operátor výrobních strojů</span></p>
+        <p class="job-desc">
+          Manuální výroba plastových dílů na formovacích strojích a velkých výrobních linkách.
+        </p>
+        <ul>
+          <li>Obsluha formovacích strojů a velkých výrobních linek</li>
+          <li>Automatické nařezávání fólie pro zatavení slunečních clon do aut</li>
+          <li>Ruční odstranění přebytečné fólie po zatavení</li>
+          <li>Čištění strojů a pracoviště</li>
+          <li>Práce v rychlém tempu na kontinuální výrobní lince</li>
+        </ul>
+      </article>
       </div>
     </section>
 
@@ -235,79 +354,8 @@
       </p>
       <p class="skill-group">
         <span class="skill-group-name">Kancelář (uživatelská úroveň):</span>
-        MS Word, Excel, Outlook, Teams, Google Docs, OneDrive, Google Drive
+        MS Word, MS Excel, MS Outlook, MS Teams, Google Docs, OneDrive, Google Drive
       </p>
-    </section>
-
-    <section>
-      <h2>Pracovní zkušenosti</h2>
-      <div class="jobs">
-      <article class="job">
-        <h3>Magna Exteriors (Bohemia) s.r.o.</h3>
-        <p class="job-meta">07/2024 - současnost · <span class="job-role">Operátor výrobních strojů</span></p>
-        <p class="job-desc">
-          Obsluha strojů pro výrobu a zpracování plastových výrobků.
-        </p>
-        <ul>
-          <li>Montáž a kompletace plastových komponentů pro automobilový průmysl</li>
-          <li>Průběžná vizuální kontrola výrobků</li>
-          <li>Popis příčin zastavení strojů a hlášení technických nesouladů</li>
-          <li>Udržování tempa při vysokých výrobních normách a přesčasech</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>asphericon s.r.o.</h3>
-        <p class="job-meta">06/2023 - 06/2024 · <span class="job-role">Dělník ve výrobě - příprava výroby optických komponentů</span></p>
-        <p class="job-desc">
-          Příprava výroby optických čoček na CNC strojích. Práce podle výkresové dokumentace
-          a specifikací zákazníka.
-        </p>
-        <ul>
-          <li>Práce s přesnými CNC stroji při výrobě optických komponentů s mikronovou tolerancí</li>
-          <li>Obsluha softwaru CORS pro přípravu programů broušení a leštění</li>
-          <li>Zadávání parametrů do CNC strojů řízených systémem SIEMENS</li>
-          <li>Přesné měření kontaktními i bezkontaktními přístroji (posuvná měřítka, mikrometry, měřicí sondy)</li>
-          <li>Kalibrace měřicích zařízení</li>
-          <li>Využití interferometrického měření (fringe) pro přesnou kalibraci a korekci strojů</li>
-          <li>Opracování optických čoček s dodržením předepsaných tolerancí</li>
-          <li>Oprava čoček, které nesplňovaly předepsané tolerance</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>PRECIOSA, a. s.</h3>
-        <p class="job-meta">06/2022 - 05/2023 · <span class="job-role">Strojník seřizovač - obsluha obráběcích strojů (kromě dřevoobráběcích)</span></p>
-        <p class="job-desc">
-          Seřizování a obsluha obráběcích strojů při zpracování skla a polodrahokamů.
-        </p>
-        <ul>
-          <li>Kontrola vstupní suroviny (sklo, polodrahokamy) a průběhu procesu od natmelení až po odtmelení</li>
-          <li>Sledování cyklů, časů obrábění a parametrů hotového kusu</li>
-          <li>Kontrola rozměrů a vizuální kontrola povrchu pod mikroskopem</li>
-          <li>Dílčí seřizování strojů, výměna dorazů, centrování čidel a čištění</li>
-          <li>Odstraňování drobných poruch za běhu stroje pro udržení tolerancí</li>
-          <li>Dokumentace závažnějších závad a předání mechanikům a seřizovačům</li>
-          <li>Nastavování parametrů broušení a leštění podle typu výrobku</li>
-          <li>Seřizování tmelicí stanice (rotační bubny, plynové hořáky, domačkovák) a nastavení pracovních cyklů rotační linky</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>LUKOV Plast s. r. o.</h3>
-        <p class="job-meta">08/2021 - 05/2022 · <span class="job-role">Operátor výrobních strojů</span></p>
-        <p class="job-desc">
-          Manuální výroba plastových dílů na formovacích strojích a velkých výrobních linkách.
-        </p>
-        <ul>
-          <li>Obsluha formovacích strojů a velkých výrobních linek</li>
-          <li>Automatické nařezávání fólie pro zatavení slunečních clon do aut</li>
-          <li>Ruční odstranění přebytečné fólie po zatavení</li>
-          <li>Čištění strojů a pracoviště</li>
-          <li>Práce v rychlém tempu na kontinuální výrobní lince</li>
-        </ul>
-      </article>
-      </div>
     </section>
 
     <section>
@@ -340,9 +388,9 @@
     <section>
       <h2>Jazyky</h2>
       <p class="lang-line">
-        <span>Ukrajinština - rodný jazyk</span>
-        <span>Čeština - B1</span>
-        <span>Angličtina - A1</span>
+        <span>Ukrajinština – rodný jazyk</span>
+        <span>Čeština – B1</span>
+        <span>Angličtina – A1</span>
       </p>
     </section>
 

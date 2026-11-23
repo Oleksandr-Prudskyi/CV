@@ -12,6 +12,12 @@
         margin: 24px 64px;
       }
 
+      :root {
+        --indent: 24px;
+        --photo-width: 150px;
+        --photo-height: 200px;
+      }
+
       *,
       *::before,
       *::after {
@@ -20,211 +26,169 @@
         padding: 0;
       }
 
-      html,
       body {
         background: #fff;
         color: #000;
-      }
-
-      body {
         font-family: "Carlito", "Calibri", sans-serif;
         font-size: 17px;
         line-height: 1.24;
-        text-rendering: optimizeLegibility;
-        hyphens: none;
-        print-color-adjust: exact;
-      }
-
-      .cv {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
       }
 
       @media screen {
         html {
           background: #eee;
-          min-height: 100vh;
         }
+
         body {
           max-width: 794px;
           margin: 20px auto;
           padding: 38px 68px;
-          background: #fff;
           box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
         }
       }
 
-      h1,
-      h2,
-      h3,
-      h4 {
-        font-weight: bold;
-        page-break-after: avoid;
+      body,
+      header,
+      section,
+      .contacts,
+      .jobs,
+      .job,
+      .job ul {
+        display: flex;
+        flex-direction: column;
       }
 
-      p,
-      li {
-        orphans: 2;
-        widows: 2;
+      body {
+        gap: 5px;
       }
 
       a {
         color: inherit;
         text-decoration: none;
+        transition: color 0.15s;
       }
 
-      header.cv-header {
-        --photo-w: 150px;
-        --photo-h: 200px;
+      a:hover,
+      a:focus-visible {
+        color: #0645ad;
+      }
+
+      p {
+        break-inside: avoid;
+      }
+
+      /* header: name and contacts on the left, photo on the right */
+      header {
         position: relative;
-        display: flex;
-        flex-direction: column;
         justify-content: center;
-        /* name, birth date and contacts centered in the space left of the photo */
-        align-items: center;
-        text-align: center;
-        gap: 4px;
-        /* the first section starts below the photo */
-        min-height: calc(var(--photo-h) + 6px);
-        padding-right: calc(var(--photo-w) + 14px);
-      }
-
-      .cv-photo {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: var(--photo-w);
-        height: var(--photo-h);
-        object-fit: cover;
-        border-radius: 3px;
+        gap: 12px;
+        min-height: calc(var(--photo-height) + 6px);
+        padding-right: calc(var(--photo-width) + 14px);
       }
 
       h1 {
         font-size: 44px;
         letter-spacing: 0.4px;
+        text-align: center;
       }
 
-      .birth-date {
-        font-size: 15px;
-        margin-bottom: 10px;
+      .photo {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: var(--photo-width);
+        height: var(--photo-height);
+        object-fit: cover;
+        border-radius: 3px;
       }
 
-      /* contacts: left-aligned, indented like the section text below */
-      .contact-line {
+      .contacts {
+        gap: 3px;
+        padding-left: var(--indent);
+        list-style: none;
         font-size: 15px;
         line-height: 1.5;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        align-self: stretch;
-        text-align: left;
-        padding-left: 24px;
-        gap: 3px;
       }
 
-      /* monochrome contact icons in a fixed column so the text lines up */
-      .contact-line .ci {
+      .contacts a {
+        display: inline-block;
+      }
+
+      /* black text symbols, not color emoji */
+      .icon {
         display: inline-block;
         width: 20px;
         margin-right: 6px;
+        color: #000;
         text-align: center;
         font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
         font-variant-emoji: text;
       }
 
-      /* links (phone, email) look like plain text and turn blue on hover;
-         the icons stay black */
-      .contact-line a {
-        color: inherit;
-        text-decoration: none;
-        transition: color 0.15s ease;
-      }
-
-      .contact-line a:hover,
-      .contact-line a:focus-visible {
-        color: #0645ad;
-      }
-
-      .contact-line a .ci {
-        color: #000;
-      }
-
       section {
-        display: flex;
-        flex-direction: column;
         gap: 2px;
-        padding-left: 24px;
+        padding-left: var(--indent);
       }
 
-      section > h2 {
-        margin-left: -24px;
+      h2,
+      h3 {
+        margin-left: calc(var(--indent) * -1);
+        break-after: avoid;
       }
 
       h2 {
-        font-size: 19px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
         padding-bottom: 1px;
         border-bottom: 1px solid #000;
+        font-size: 19px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      .about {
+        padding-left: 0;
+      }
+
+      .about h2 {
+        margin-left: 0;
+      }
+
+      .about p {
+        text-indent: var(--indent);
       }
 
       .jobs {
-        display: flex;
-        flex-direction: column;
         gap: 5px;
       }
 
       .job {
-        display: flex;
-        flex-direction: column;
         gap: 3px;
-        page-break-inside: avoid;
+        break-inside: avoid;
       }
 
-      .job h3 {
-        font-size: 18px;
-        margin-left: -24px;
+      .job ul {
+        gap: 1px;
+        padding-left: 19px;
       }
 
-      .job-meta {
+      .job-info {
         font-size: 15px;
       }
 
-      .job-role {
+      .job-title {
         font-weight: 700;
         color: #555;
       }
 
-      .job-desc {
+      .job-text {
         font-style: italic;
         color: #222;
       }
 
-      .about-list {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-
-      ul {
-        list-style-position: outside;
-        padding-left: 19px;
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-      }
-
-      .skill-group-name {
-        font-weight: bold;
-      }
-
-      .edu-item,
-      .course-item {
-        page-break-inside: avoid;
-      }
-
-      .lang-line {
+      .languages {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -233,134 +197,128 @@
     </style>
   </head>
   <body>
-    <div class="cv">
-    <header class="cv-header">
+    <header>
       <h1>Oleksandr Prudskyi</h1>
-      <p class="birth-date">26.09.1997</p>
-      <p class="contact-line">
-        <span><span class="ci" aria-hidden="true">&#9906;</span>Liberec</span>
-        <a href="tel:+420773714660"><span class="ci" aria-hidden="true">&#128241;&#xFE0E;</span>+420 773 714 660</a>
-        <a href="mailto:oleksandr.prudskyi@gmail.com"><span class="ci" aria-hidden="true">&#64;</span>oleksandr.prudskyi@gmail.com</a>
-      </p>
-      <img class="cv-photo" src="img/photo-print.jpg" alt="Oleksandr Prudskyi" width="600" height="800" />
+      <ul class="contacts">
+        <li><span class="icon" aria-hidden="true">&#9906;</span>Liberec</li>
+        <li><a href="tel:+420773714660"><span class="icon" aria-hidden="true">&#128241;&#xFE0E;</span>+420 773 714 660</a></li>
+        <li><a href="mailto:oleksandr.prudskyi@gmail.com"><span class="icon" aria-hidden="true">&#64;</span>oleksandr.prudskyi@gmail.com</a></li>
+      </ul>
+      <img class="photo" src="img/photo-print.jpg" alt="Oleksandr Prudskyi" width="600" height="800" />
     </header>
 
-    <section>
+    <section class="about">
       <h2>O mně</h2>
-      <div class="about-list">
-        <p>Jmenuji se Oleksandr a&nbsp;jsem rád, když mi říkají Saša.</p>
-        <p>Je mi 29 let a&nbsp;jsem Ukrajinec.</p>
-        <p>V&nbsp;České republice žiji už více než pět let a&nbsp;nedávno se mi podařilo získat trvalý pobyt.</p>
-        <p>Pracoval jsem ve výrobě, kde jsem poznal různé materiály, stroje a&nbsp;způsoby práce.</p>
-        <p>Mám zkušenosti s&nbsp;přípravou CNC strojů, měřením a&nbsp;sériovou výrobou.</p>
-        <p>Bavilo mě pracovat se sklem a&nbsp;optickými komponenty, kde byla potřeba precizní práce.</p>
-        <p>Ve volném čase se věnuji samostudiu a&nbsp;baví mě trávit čas s&nbsp;kamarády.</p>
-        <p>Jsem zvědavý na spoustu věcí a&nbsp;rád poznávám nové věci, ať už v&nbsp;práci, nebo v&nbsp;každodenním životě.</p>
-        <p>Hledám příležitost, kde se budu moct učit od ostatních a&nbsp;postupně se rozvíjet.</p>
-      </div>
+      <p>
+        Jsem pracovník se zkušenostmi z&nbsp;výrobního prostředí, zejména v&nbsp;oblasti přípravy a&nbsp;obsluhy CNC strojů, měření a&nbsp;sériové výroby.
+        Během dosavadní praxe jsem získal zkušenosti s&nbsp;různými materiály a&nbsp;technologickými postupy.
+        Zajímavá pro mě byla zejména práce se sklem a&nbsp;optickými komponenty, která vyžadovala přesnost, pečlivost a&nbsp;smysl pro detail.
+      </p>
+      <p>
+        Jsem zvídavý, rád se učím novým věcem a&nbsp;rozšiřuji své znalosti i&nbsp;dovednosti.
+        Hledám pracovní příležitost, ve které budu moci uplatnit dosavadní zkušenosti, učit se od zkušenějších kolegů a&nbsp;dále se profesně rozvíjet.
+      </p>
+      <p>
+        V&nbsp;České republice žiji více než pět let, mám udělený trvalý pobyt, a&nbsp;tedy volný přístup na český trh práce.
+        Český jazyk ovládám na komunikativní úrovni a&nbsp;bez problémů se domluvím v&nbsp;běžném pracovním prostředí.
+      </p>
     </section>
 
     <section>
       <h2>Pracovní zkušenosti</h2>
       <div class="jobs">
-      <article class="job">
-        <h3>Magna Exteriors (Bohemia) s.r.o.</h3>
-        <p class="job-meta">07/2024 – současnost · <span class="job-role">Operátor výrobních strojů</span></p>
-        <p class="job-desc">
-          Obsluha strojů pro výrobu a zpracování plastových výrobků.
-        </p>
-        <ul>
-          <li>Montáž a kompletace plastových komponentů pro automobilový průmysl</li>
-          <li>Průběžná vizuální kontrola výrobků</li>
-          <li>Popis příčin zastavení strojů a hlášení technických nesouladů</li>
-          <li>Udržování tempa při vysokých výrobních normách a přesčasech</li>
-        </ul>
-      </article>
+        <article class="job">
+          <h3>Magna Exteriors (Bohemia) s.r.o.</h3>
+          <p class="job-info">07/2024 – současnost · <span class="job-title">Operátor výrobních strojů</span></p>
+          <p class="job-text">Obsluha strojů pro výrobu a zpracování plastových výrobků.</p>
+          <ul>
+            <li>Montáž a kompletace plastových komponentů pro automobilový průmysl</li>
+            <li>Průběžná vizuální kontrola výrobků</li>
+            <li>Popis příčin zastavení strojů a hlášení technických nesouladů</li>
+            <li>Udržování tempa při vysokých výrobních normách a přesčasech</li>
+          </ul>
+        </article>
 
-      <article class="job">
-        <h3>asphericon s.r.o.</h3>
-        <p class="job-meta">06/2023 – 06/2024 · <span class="job-role">Dělník ve výrobě – příprava výroby optických komponentů</span></p>
-        <p class="job-desc">
-          Příprava výroby optických čoček na CNC strojích. Práce podle výkresové dokumentace
-          a specifikací zákazníka.
-        </p>
-        <ul>
-          <li>Práce s přesnými CNC stroji při výrobě optických komponentů s mikronovou tolerancí</li>
-          <li>Obsluha softwaru CORS pro přípravu programů broušení a leštění</li>
-          <li>Zadávání parametrů do CNC strojů řízených systémem SIEMENS</li>
-          <li>Přesné měření kontaktními i bezkontaktními přístroji (posuvná měřítka, mikrometry, měřicí sondy)</li>
-          <li>Kalibrace měřicích zařízení</li>
-          <li>Využití interferometrického měření (fringe) pro přesnou kalibraci a korekci strojů</li>
-          <li>Opracování optických čoček s dodržením předepsaných tolerancí</li>
-          <li>Oprava čoček, které nesplňovaly předepsané tolerance</li>
-        </ul>
-      </article>
+        <article class="job">
+          <h3>asphericon s.r.o.</h3>
+          <p class="job-info">06/2023 – 06/2024 · <span class="job-title">Dělník ve výrobě – příprava výroby optických komponentů</span></p>
+          <p class="job-text">
+            Příprava výroby optických čoček na CNC strojích. Práce podle výkresové dokumentace
+            a specifikací zákazníka.
+          </p>
+          <ul>
+            <li>Práce s přesnými CNC stroji při výrobě optických komponentů s mikronovou tolerancí</li>
+            <li>Obsluha softwaru CORS pro přípravu programů broušení a leštění</li>
+            <li>Zadávání parametrů do CNC strojů řízených systémem SIEMENS</li>
+            <li>Přesné měření kontaktními i bezkontaktními přístroji (posuvná měřítka, mikrometry, měřicí sondy)</li>
+            <li>Kalibrace měřicích zařízení</li>
+            <li>Využití interferometrického měření (fringe) pro přesnou kalibraci a korekci strojů</li>
+            <li>Opracování optických čoček s dodržením předepsaných tolerancí</li>
+            <li>Oprava čoček, které nesplňovaly předepsané tolerance</li>
+          </ul>
+        </article>
 
-      <article class="job">
-        <h3>PRECIOSA, a. s.</h3>
-        <p class="job-meta">06/2022 – 05/2023 · <span class="job-role">Strojník seřizovač – obsluha obráběcích strojů (kromě dřevoobráběcích)</span></p>
-        <p class="job-desc">
-          Seřizování a obsluha obráběcích strojů při zpracování skla a polodrahokamů.
-        </p>
-        <ul>
-          <li>Kontrola vstupní suroviny (sklo, polodrahokamy) a průběhu procesu od natmelení až po odtmelení</li>
-          <li>Sledování cyklů, časů obrábění a parametrů hotového kusu</li>
-          <li>Kontrola rozměrů a vizuální kontrola povrchu pod mikroskopem</li>
-          <li>Dílčí seřizování strojů, výměna dorazů, centrování čidel a čištění</li>
-          <li>Odstraňování drobných poruch za běhu stroje pro udržení tolerancí</li>
-          <li>Dokumentace závažnějších závad a předání mechanikům a seřizovačům</li>
-          <li>Nastavování parametrů broušení a leštění podle typu výrobku</li>
-          <li>Seřizování tmelicí stanice (rotační bubny, plynové hořáky, domačkovák) a nastavení pracovních cyklů rotační linky</li>
-        </ul>
-      </article>
+        <article class="job">
+          <h3>PRECIOSA, a. s.</h3>
+          <p class="job-info">06/2022 – 05/2023 · <span class="job-title">Strojník seřizovač – obsluha obráběcích strojů (kromě dřevoobráběcích)</span></p>
+          <p class="job-text">Seřizování a obsluha obráběcích strojů při zpracování skla a polodrahokamů.</p>
+          <ul>
+            <li>Kontrola vstupní suroviny (sklo, polodrahokamy) a průběhu procesu od natmelení až po odtmelení</li>
+            <li>Sledování cyklů, časů obrábění a parametrů hotového kusu</li>
+            <li>Kontrola rozměrů a vizuální kontrola povrchu pod mikroskopem</li>
+            <li>Dílčí seřizování strojů, výměna dorazů, centrování čidel a čištění</li>
+            <li>Odstraňování drobných poruch za běhu stroje pro udržení tolerancí</li>
+            <li>Dokumentace závažnějších závad a předání mechanikům a seřizovačům</li>
+            <li>Nastavování parametrů broušení a leštění podle typu výrobku</li>
+            <li>Seřizování tmelicí stanice (rotační bubny, plynové hořáky, domačkovák) a nastavení pracovních cyklů rotační linky</li>
+          </ul>
+        </article>
 
-      <article class="job">
-        <h3>LUKOV Plast s. r. o.</h3>
-        <p class="job-meta">08/2021 – 05/2022 · <span class="job-role">Operátor výrobních strojů</span></p>
-        <p class="job-desc">
-          Manuální výroba plastových dílů na formovacích strojích a velkých výrobních linkách.
-        </p>
-        <ul>
-          <li>Obsluha formovacích strojů a velkých výrobních linek</li>
-          <li>Automatické nařezávání fólie pro zatavení slunečních clon do aut</li>
-          <li>Ruční odstranění přebytečné fólie po zatavení</li>
-          <li>Čištění strojů a pracoviště</li>
-          <li>Práce v rychlém tempu na kontinuální výrobní lince</li>
-        </ul>
-      </article>
+        <article class="job">
+          <h3>LUKOV Plast s. r. o.</h3>
+          <p class="job-info">08/2021 – 05/2022 · <span class="job-title">Operátor výrobních strojů</span></p>
+          <p class="job-text">Manuální výroba plastových dílů na formovacích strojích a velkých výrobních linkách.</p>
+          <ul>
+            <li>Obsluha formovacích strojů a velkých výrobních linek</li>
+            <li>Automatické nařezávání fólie pro zatavení slunečních clon do aut</li>
+            <li>Ruční odstranění přebytečné fólie po zatavení</li>
+            <li>Čištění strojů a pracoviště</li>
+            <li>Práce v rychlém tempu na kontinuální výrobní lince</li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section>
       <h2>Technické znalosti</h2>
-      <p class="skill-group">
-        <span class="skill-group-name">Stroje a řízení:</span>
+      <p>
+        <strong>Stroje a řízení:</strong>
         obsluha CNC strojů, systém SIEMENS, software CORS, seřizování strojů, nastavení cyklů,
         diagnostika poruch
       </p>
-      <p class="skill-group">
-        <span class="skill-group-name">Měření a kontrola:</span>
+      <p>
+        <strong>Měření a kontrola:</strong>
         přesné měření (posuvná měřítka, mikrometry, sondy), kalibrace přístrojů,
         interferometrické měření (fringe), průběžná kontrola výroby
       </p>
-      <p class="skill-group">
-        <span class="skill-group-name">Materiály:</span>
+      <p>
+        <strong>Materiály:</strong>
         plasty, sklo, optické komponenty (mikronová tolerance), CVD diamant,
         polyuretanové a semišové nástroje
       </p>
-      <p class="skill-group">
-        <span class="skill-group-name">PC:</span>
+      <p>
+        <strong>PC:</strong>
         HTML, CSS, JavaScript, AI prompting
       </p>
-      <p class="skill-group">
-        <span class="skill-group-name">Kancelář (uživatelská úroveň):</span>
+      <p>
+        <strong>Kancelář (uživatelská úroveň):</strong>
         MS Word, MS Excel, MS Outlook, MS Teams, Google Docs, OneDrive, Google Drive
       </p>
     </section>
 
     <section>
       <h2>Vzdělání</h2>
-      <p class="edu-item">
+      <p>
         <strong>Bakalářský titul (nostrifikace)</strong> · 2019<br />
         Lviv Veterinary University · Technologie výroby a zpracování živočišných produktů
       </p>
@@ -368,12 +326,8 @@
 
     <section>
       <h2>Kurzy a certifikáty</h2>
-      <p class="course-item">
-        <strong>GoIT Fullstack Development</strong> · probíhá · začátečník
-      </p>
-      <p class="course-item">
-        <strong>Sportovní masér (69-037-M)</strong> · dokončeno · osvědčení o kvalifikaci
-      </p>
+      <p><strong>GoIT Fullstack Development</strong> · probíhá · začátečník</p>
+      <p><strong>Sportovní masér (69-037-M)</strong> · dokončeno · osvědčení o kvalifikaci</p>
     </section>
 
     <section>
@@ -387,7 +341,7 @@
 
     <section>
       <h2>Jazyky</h2>
-      <p class="lang-line">
+      <p class="languages">
         <span>Ukrajinština – rodný jazyk</span>
         <span>Čeština – B1</span>
         <span>Angličtina – A1</span>
@@ -401,6 +355,5 @@
         sport a kondice
       </p>
     </section>
-    </div>
   </body>
 </html>

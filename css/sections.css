@@ -73,11 +73,10 @@
   letter-spacing: 0.005em;
   color: var(--deep-purple);
   margin: 0;
+  text-indent: 1.5em;
 }
 
-.card-about .about-lead .p-gap {
-  display: block;
-  content: "";
+.card-about .about-lead + .about-lead {
   margin-top: 0.4em;
 }
 

@@ -9,8 +9,6 @@ import anime from "animejs";
   }
 
   ready(function () {
-    // Narrow viewports show fills only; stroke overlay is desktop-only because
-    // fine paths clump into noise at reduced sizes.
     function initHeroBg() {
       var symbol = document.getElementById("icon-ukr-picture");
       var heroSection = document.querySelector(".hero");
@@ -51,7 +49,6 @@ import anime from "animejs";
       bodyObserver.observe(document.body, { childList: true, subtree: true });
     }
 
-    // Contact bar top logo animation triggers when the bar becomes visible on scroll.
     var contactBar = document.getElementById("contactBar");
     var logoSvg = document.querySelector(".top-logo svg");
     var logoAnimated = false;
@@ -85,7 +82,6 @@ import anime from "animejs";
       observer.observe(contactBar, { attributes: true });
     }
 
-    // Social panel link animation runs when the panel opens on click.
     var socialPanel = document.getElementById("socialPanel");
     if (socialPanel) {
       var panelObserver = new MutationObserver(function (mutations) {

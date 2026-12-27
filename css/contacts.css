@@ -54,6 +54,7 @@
 }
 
 .contact-card .value {
+  white-space: nowrap;
   display: block;
   margin: 0;
   font-family: var(--font-display);

@@ -72,11 +72,6 @@
   background: var(--card-bg-hover);
 }
 
-.tab-glow,
-.tab-border-glow {
-  display: none;
-}
-
 .folder-icon {
   position: relative;
   z-index: 5;

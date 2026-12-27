@@ -31,10 +31,6 @@
   margin: 0 auto;
 }
 
-.goit-list-collapse {
-  overflow: hidden;
-}
-
 .goit-sidebar {
   padding-top: 0;
 }
@@ -593,7 +589,6 @@
   box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
 }
 
-/* Tablet (min-width: 768): sidebar becomes a horizontal row of square buttons at top (matches Praxe pattern), info-box + preview stacked below. Overridden at min-width: 1024 (desktop restores grid). */
 @media (min-width: 768px) {
   .goit-wrap {
     display: flex;

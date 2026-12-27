@@ -160,29 +160,6 @@ a {
   flex-shrink: 0;
 }
 
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 0.75rem 1.25rem;
-  background: var(--tanzanite);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-decoration: none;
-  border-radius: 0 0 8px 0;
-  transform: translateY(-120%);
-  transition: transform 0.25s ease;
-  z-index: 10001;
-}
-
-.skip-link:focus,
-.skip-link:focus-visible {
-  transform: translateY(0);
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
 .container {
   position: relative;
   z-index: 1;

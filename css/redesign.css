@@ -258,7 +258,7 @@ body::before {
 .hero-content {
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-areas: "photo" "copy" "cta" "contacts";
+  grid-template-areas: "photo" "copy" "role" "cta" "contacts";
   align-items: center;
   justify-items: center;
   gap: 1rem clamp(2rem, 6vw, 6rem);
@@ -311,6 +311,31 @@ body::before {
   color: var(--color-charcoal);
   background: none;
   -webkit-text-fill-color: initial;
+}
+
+.hero-role {
+  grid-area: role;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.hero-role p {
+  margin: 0;
+  text-align: center;
+}
+
+.hero-position {
+  color: var(--color-burgundy);
+  font-size: clamp(1rem, 1.4vw + 0.55rem, 1.3rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.hero-permit {
+  color: var(--color-charcoal-soft);
+  font-size: 1rem;
+  font-weight: var(--fw-medium);
 }
 
 .contact-grid {
@@ -440,6 +465,10 @@ body::before {
   color: var(--color-muted);
 }
 
+.edu-sub {
+  color: #5f5650;
+}
+
 .work-subsection-title {
   justify-content: center;
   margin-top: 0;
@@ -474,9 +503,7 @@ body::before {
     box-shadow var(--motion);
 }
 
-.work-tab::before,
-.tab-glow,
-.tab-border-glow {
+.work-tab::before {
   display: none;
 }
 
@@ -611,6 +638,17 @@ body::before {
   color: var(--color-charcoal);
 }
 
+.work-summary .period {
+  color: var(--color-charcoal-soft);
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: var(--fw-medium);
+}
+
+.work-summary .period + .period {
+  margin-top: -0.45rem;
+}
+
 .work-summary .period i,
 .work-details-inner li::before {
   color: var(--color-burgundy);
@@ -657,11 +695,6 @@ body::before {
   box-shadow:
     0 7px 16px rgba(54, 38, 30, 0.2),
     inset 0 -3px 0 rgba(37, 35, 35, 0.25);
-}
-
-.btn-show-more:hover::before,
-.btn-show-more:focus-visible::before {
-  background: rgba(37, 35, 35, 0.32);
 }
 
 .btn-show-more::after {
@@ -1038,7 +1071,7 @@ body::before {
 
   .hero-content {
     grid-template-columns: minmax(170px, 0.42fr) minmax(0, 1fr);
-    grid-template-areas: "photo copy" "photo cta" "photo contacts";
+    grid-template-areas: "photo copy" "photo role" "photo cta" "photo contacts";
     justify-items: normal;
     text-align: left;
   }

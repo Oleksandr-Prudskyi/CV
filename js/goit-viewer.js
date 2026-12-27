@@ -193,11 +193,7 @@ function initializeGoitViewer() {
         if (shouldExpand) {
           openMobileDetail(button, item, i);
         } else if (detail) {
-          closeMobileDetail(detail, function () {
-            if (mobileDetailNodes.get(i) === detail) {
-              mobileDetailNodes.delete(i);
-            }
-          });
+          closeMobileDetail(detail);
         }
       }
       return;
@@ -233,9 +229,6 @@ function initializeGoitViewer() {
     }
   }
   if (goitToggle && listCollapse) {
-    // Init: list is visible by default (natural CSS height auto).
-    // Mark toggle as "open" so first click enters the close branch and animates properly.
-    // overflow: visible so hover translateY(-2px) on list-items doesn't clip their top border.
     goitToggle.classList.add("is-open");
     goitToggle.setAttribute("aria-expanded", "true");
     listCollapse.style.height = "auto";
@@ -244,13 +237,11 @@ function initializeGoitViewer() {
     goitToggle.addEventListener("click", function () {
       var open = this.classList.toggle("is-open");
       this.setAttribute("aria-expanded", String(open));
-      // Clip during animation (needed for height transition).
       listCollapse.style.overflow = "hidden";
       if (open) {
         var h = listCollapse.scrollHeight;
         listCollapse.style.height = h + "px";
       } else {
-        // Set explicit height first (so transition can animate from a real value)
         listCollapse.style.height = listCollapse.scrollHeight + "px";
         listCollapse.offsetHeight;
         listCollapse.style.height = "0px";
@@ -260,7 +251,6 @@ function initializeGoitViewer() {
     listCollapse.addEventListener("transitionend", function () {
       if (goitToggle.classList.contains("is-open")) {
         listCollapse.style.height = "auto";
-        // Unclip after animation so hover states aren't cropped.
         listCollapse.style.overflow = "visible";
       }
     });
@@ -300,6 +290,11 @@ function initializeGoitViewer() {
       frame.classList.add("is-ready");
     }
   }
+  function updateLinkButton(item) {
+    if (!linkBtn) return;
+    linkBtn.href = item.href || "#";
+    linkBtn.style.visibility = item.href ? "" : "hidden";
+  }
   function select(index, forceShow) {
     if (isMobileLayout()) {
       var item = items[index];
@@ -320,7 +315,7 @@ function initializeGoitViewer() {
       }
 
       loadFrame(item);
-      if (linkBtn) linkBtn.href = item.href || "#";
+      updateLinkButton(item);
       if (infoBox) {
         infoBox.innerHTML = item.desc || "";
       }
@@ -349,7 +344,7 @@ function initializeGoitViewer() {
     }
 
     loadFrame(item);
-    if (linkBtn) linkBtn.href = item.href || "#";
+    updateLinkButton(item);
     if (infoBox) {
       infoBox.innerHTML = item.desc || "";
     }
@@ -401,10 +396,6 @@ function initializeGoitViewer() {
         select(i);
       });
       btn.addEventListener("click", function () {
-        if (isMobileLayout()) {
-          select(i);
-          return;
-        }
         select(i);
       });
 

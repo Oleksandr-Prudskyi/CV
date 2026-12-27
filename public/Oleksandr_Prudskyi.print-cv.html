@@ -34,11 +34,11 @@
       /* #region PAGE & BASE */
       @page {
         size: A4;
-        margin: 12mm 17mm;
+        margin: 12mm 20mm;
       }
 
       :root {
-        --indent: 24px;
+        --indent: 14px;
         --photo-width: 150px;
         --photo-height: 200px;
         --color-charcoal: #252323;
@@ -59,7 +59,7 @@
         color: var(--color-charcoal);
         font-family: "CV Sans", "Carlito", "Calibri", sans-serif;
         font-size: 15.5px;
-        line-height: 1.26;
+        line-height: 1.22;
         font-variant-ligatures: none;
       }
 
@@ -71,7 +71,7 @@
         body {
           max-width: 794px;
           margin: 20px auto;
-          padding: 38px 68px;
+          padding: 45px 76px;
           box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
         }
       }
@@ -88,7 +88,7 @@
       }
 
       body {
-        gap: 11px;
+        gap: 9px;
       }
 
       a {
@@ -127,6 +127,18 @@
       h1 {
         font-size: 44px;
         letter-spacing: 0.4px;
+        text-align: center;
+      }
+
+      .position {
+        margin-top: -8px;
+        color: var(--color-burgundy);
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .permit {
+        margin-top: -9px;
         text-align: center;
       }
 
@@ -201,16 +213,34 @@
 
       /* #region JOBS */
       .jobs {
-        gap: 11px;
+        gap: 9px;
       }
 
       .job {
         gap: 3px;
       }
 
-      .job-info,
+      .job-head {
+        display: grid;
+        grid-template: auto 1fr / 1fr auto;
+        gap: 2px 20px;
+        margin-bottom: 8px;
+        break-inside: avoid;
+      }
+
+      .job-head,
       .job-text {
         break-after: avoid;
+      }
+
+      .job-meta {
+        grid-area: 1 / 2 / 3 / 3;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: right;
       }
 
       .job li {
@@ -223,11 +253,8 @@
         list-style-type: "•  ";
       }
 
-      .job-info {
-        font-size: 13.7px;
-      }
-
-      .job-company {
+      .job-company,
+      .job-meta {
         font-weight: 700;
         color: var(--color-charcoal-soft);
       }
@@ -246,6 +273,11 @@
     <header>
       <div class="header-text">
         <h1>Oleksandr Prudskyi</h1>
+        <p class="position">
+          Dělník ve výrobě · Přípravář a obsluha CNC strojů<br />
+          Kontrola kvality · Pomocné práce
+        </p>
+        <p class="permit">Trvalý pobyt · volný přístup na trh práce</p>
         <ul class="contacts">
           <li><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Liberec</li>
           <li><a href="tel:+420773714660"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M176,12H80A28,28,0,0,0,52,40V216a28,28,0,0,0,28,28h96a28,28,0,0,0,28-28V40A28,28,0,0,0,176,12ZM76,76H180V180H76Zm4-40h96a4,4,0,0,1,4,4V52H76V40A4,4,0,0,1,80,36Zm96,184H80a4,4,0,0,1-4-4V204H180v12A4,4,0,0,1,176,220Z"/></svg>+420 773 714 660</a></li>
@@ -261,17 +293,16 @@
     <section class="about">
       <h2>O mně</h2>
       <p>
-        Jsem pracovník se zkušenostmi z&nbsp;výrobního prostředí, zejména v&nbsp;oblasti přípravy a&nbsp;obsluhy CNC strojů, měření a&nbsp;sériové výroby.
-        Během dosavadní praxe jsem získal zkušenosti s&nbsp;různými materiály a&nbsp;technologickými postupy.
-        Zajímavá pro mě byla zejména práce se sklem a&nbsp;optickými komponenty, která vyžadovala přesnost, pečlivost a&nbsp;smysl pro detail.
+        Jsem pracovník se zkušenostmi z výrobního prostředí, zejména v oblasti přípravy a obsluhy CNC strojů, měření a sériové výroby.
+        Během dosavadní praxe jsem získal zkušenosti s různými materiály a technologickými postupy.
+        Zajímavá pro mě byla zejména práce, která vyžadovala přesnost.
       </p>
       <p>
-        Jsem zvídavý, rád se učím novým věcem a&nbsp;rozšiřuji své znalosti i&nbsp;dovednosti.
-        Hledám pracovní příležitost, ve které budu moci uplatnit dosavadní zkušenosti, učit se od zkušenějších kolegů a&nbsp;dále se profesně rozvíjet.
+        Jsem zvídavý, rád se učím novým věcem a rozšiřuji své znalosti i dovednosti.
       </p>
       <p>
-        V&nbsp;České republice žiji více než pět let, mám udělený trvalý pobyt, a&nbsp;tedy volný přístup na český trh práce.
-        Český jazyk ovládám na komunikativní úrovni a&nbsp;bez problémů se domluvím v&nbsp;běžném pracovním prostředí.
+        V České republice žiji více než pět let.
+        Český jazyk ovládám na komunikativní úrovni a bez problémů se domluvím v běžném pracovním prostředí.
       </p>
     </section>
     <!-- #endregion SECTION: ABOUT -->
@@ -282,15 +313,21 @@
       <div class="jobs">
         <!-- #region JOB: MAGNA -->
         <article class="job">
-          <h3>Operátor výrobních strojů</h3>
-          <p class="job-info"><span class="job-company">Magna Exteriors (Bohemia) s.r.o.</span>, Liberec · 07/2024 - současnost · dvousměnný provoz (8 h)</p>
+          <div class="job-head">
+            <h3>Operátor výrobních strojů</h3>
+            <p class="job-company">Magna Exteriors (Bohemia) s.r.o.</p>
+            <div class="job-meta">
+              <p>07/2024 - současnost</p>
+              <p>Liberec · dvousměnný provoz (8 h)</p>
+            </div>
+          </div>
           <p class="job-text">Obsluha strojů pro výrobu a zpracování plastových výrobků.</p>
           <ul>
             <li>Obsluha 4 strojů současně při prostřihu a svařování držáků (3 různé typy téhož modelu)</li>
             <li>Montáž a kompletace plastových komponentů pro automobilový průmysl</li>
             <li>Kompletace dílů podle zakázky se čtečkou čárových kódů</li>
             <li>Průběžná vizuální kontrola výrobků</li>
-            <li>Popis příčin zastavení strojů a hlášení technických nesouladů</li>
+            <li>Popis příčin zastavení strojů a hlášení technických problémů</li>
             <li>Udržování tempa při vysokých výrobních normách a přesčasech</li>
             <li>Pomoc novým kolegům se zapracováním do procesů</li>
           </ul>
@@ -299,17 +336,23 @@
 
         <!-- #region JOB: ASPHERICON -->
         <article class="job">
-          <h3>Dělník ve výrobě - příprava výroby optických komponentů</h3>
-          <p class="job-info"><span class="job-company">asphericon s.r.o.</span>, Jeřmanice · 06/2023 - 06/2024 · třísměnný provoz (8 h)</p>
+          <div class="job-head">
+            <h3>Dělník ve výrobě - příprava výroby optických komponentů</h3>
+            <p class="job-company">asphericon s.r.o.</p>
+            <div class="job-meta">
+              <p>06/2023 - 06/2024</p>
+              <p>Jeřmanice · třísměnný provoz (8 h)</p>
+            </div>
+          </div>
           <p class="job-text">
             Příprava výroby asférických čoček na CNC strojích (krátce i sférických polotovarů).
-            Práce podle výkresové dokumentace a specifikací zákazníka, s důrazem na čistotu.
+            Práce podle výkresové dokumentace a specifikací zákazníka.
           </p>
           <ul>
             <li>CNC broušení (hrubé i jemné), leštění a kulacení v toleranci např. ±1 µm: kontrola, výměna a občas volba nástrojů, dresování, rozjetí a udržení stabilního procesu, fazetování</li>
             <li>Práce v systému CORS: zadávání čoček a jejich směrování na další výrobní operace</li>
-            <li>Zadávání parametrů do CNC strojů OptoTech (řídicí systém SIEMENS)</li>
-            <li>Přesné měření kontaktními i bezkontaktními přístroji (posuvná měřítka, mikrometry, měřicí sondy): tvar plochy podle radiusu, výška ve středu čočky a tloušťka</li>
+            <li>Obsluha CNC strojů OptoTech (řídicí systém SIEMENS)</li>
+            <li>Přesné měření kontaktními i bezkontaktními přístroji (posuvná měřítka, mikrometry, měřicí sondy): tvar plochy podle rádiusu, výška ve středu čočky a tloušťka</li>
             <li>Kalibrace měřicích zařízení</li>
             <li>Využití interferometrického měření (fringe) pro přesnou kalibraci a korekci strojů</li>
             <li>Oprava čoček, které nesplňovaly předepsané tolerance</li>
@@ -320,8 +363,14 @@
 
         <!-- #region JOB: PRECIOSA -->
         <article class="job">
-          <h3>Strojník seřizovač - obsluha obráběcích strojů (kromě dřevoobráběcích)</h3>
-          <p class="job-info"><span class="job-company">PRECIOSA, a. s.</span>, Liberec · 06/2022 - 05/2023 · jednosměnný provoz (12 h)</p>
+          <div class="job-head">
+            <h3>Strojník seřizovač - obsluha obráběcích strojů</h3>
+            <p class="job-company">PRECIOSA, a. s.</p>
+            <div class="job-meta">
+              <p>06/2022 - 05/2023</p>
+              <p>Liberec · jednosměnný provoz (12 h)</p>
+            </div>
+          </div>
           <p class="job-text">Seřizování a obsluha obráběcích strojů při zpracování skla a polodrahokamů (hromadná výroba korálků a rivoli).</p>
           <ul>
             <li>Kontrola vstupní suroviny (sklo, polodrahokamy) a průběhu procesu od natmelení až po odtmelení</li>
@@ -338,8 +387,14 @@
 
         <!-- #region JOB: LUKOV PLAST -->
         <article class="job">
-          <h3>Operátor výrobních strojů</h3>
-          <p class="job-info"><span class="job-company">LUKOV Plast spol. s r.o.</span>, Český Dub · 08/2021 - 05/2022 · dvousměnný provoz (12 h)</p>
+          <div class="job-head">
+            <h3>Operátor výrobních strojů</h3>
+            <p class="job-company">LUKOV Plast spol. s r.o.</p>
+            <div class="job-meta">
+              <p>08/2021 - 05/2022</p>
+              <p>Český Dub · dvousměnný provoz (12 h)</p>
+            </div>
+          </div>
           <p class="job-text">Manuální výroba plastových dílů na formovacích strojích a velkých výrobních linkách.</p>
           <ul>
             <li>Obsluha formovacích strojů a velkých výrobních linek, výroba čipů a kontrola jejich konektorů</li>
@@ -401,9 +456,9 @@
     <section>
       <h2>Osobní vlastnosti</h2>
       <p>
-        rychlá adaptabilita · odolnost proti stresu · fyzická vytrvalost ·
+        rychlá adaptabilita · fyzická vytrvalost ·
         pozornost k detailům · zodpovědnost · ochota učit se ·
-        týmová spolupráce · samostatnost · manuální zručnost · technické myšlení
+        samostatnost · manuální zručnost · technické myšlení
       </p>
     </section>
     <!-- #endregion SECTION: PERSONAL QUALITIES -->

@@ -22,7 +22,6 @@ const icons = {
     "caret-down",
     "wrench",
     "briefcase",
-    "download-simple",
     "graduation-cap",
     "translate",
     "lightning",
@@ -34,6 +33,8 @@ const icons = {
     "certificate",
     "code",
     "flower-lotus",
+    "file-pdf",
+    "file-arrow-down",
   ],
 };
 

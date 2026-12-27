@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
+import { addNonBreakingSpaces } from "./scripts/non-breaking-spaces.mjs";
 
 const partialsDir = resolve("partials");
 
@@ -46,13 +47,14 @@ function inlinePartials() {
     transformIndexHtml: {
       order: "pre",
       handler(html) {
-        return replaceDataLoadBlocks(html, (partialPath) => {
+        const page = replaceDataLoadBlocks(html, (partialPath) => {
           const filePath = resolve(partialPath);
           if (!existsSync(filePath)) {
             throw new Error(`inline-partials: file not found: ${partialPath}`);
           }
           return readFileSync(filePath, "utf-8");
         });
+        return addNonBreakingSpaces(page);
       },
     },
     configureServer(server) {

@@ -25,6 +25,7 @@ function initializeApp() {
       .writeText(email)
       .then(function () {
         document.querySelectorAll(".btn-copy").forEach(function (btn) {
+          if (btn.classList.contains("copied")) return;
           var originalHTML = btn.innerHTML;
           btn.innerHTML =
             '<svg class="ph-icon" aria-hidden="true"><use href="/img/phosphor-sprite.svg#ph-check-circle"/></svg> Zkopírováno!';
@@ -252,7 +253,7 @@ function initializeApp() {
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      closePhotoModal();
+      if (photoModal.classList.contains("open")) closePhotoModal();
       if (socialPanel) socialPanel.classList.remove("open");
       if (socialBtn) socialBtn.setAttribute("aria-expanded", "false");
     }
@@ -279,4 +280,3 @@ if (document.readyState === "loading") {
 } else {
   safeInitialize();
 }
-window.initializeApp = initializeApp;

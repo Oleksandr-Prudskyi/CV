@@ -67,6 +67,7 @@
       } else {
         card.classList.remove("visible");
         card.classList.remove("expanded");
+        card.setAttribute("aria-expanded", "false");
         var details = card.querySelector(".work-details");
         if (details) {
           details.style.maxHeight = "0px";
@@ -112,23 +113,6 @@
         toggleDetails(card);
         card.setAttribute("aria-expanded", String(card.classList.contains("expanded")));
       }
-    });
-  }
-
-  function bindGlowTracking() {
-    var ticking = false;
-    document.addEventListener("mousemove", function (e) {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var tabs = document.querySelectorAll(".work-tab");
-        tabs.forEach(function (tab) {
-          var rect = tab.getBoundingClientRect();
-          tab.style.setProperty("--mouse-x", e.clientX - rect.left + "px");
-          tab.style.setProperty("--mouse-y", e.clientY - rect.top + "px");
-        });
-        ticking = false;
-      });
     });
   }
 

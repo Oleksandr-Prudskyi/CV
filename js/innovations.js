@@ -153,9 +153,6 @@
     setTimeout(typeStep, 5000);
   }
 
-  /* card-work mouse-tracking tilt removed per user request */
-
-
   if (!isMobile()) {
     var magneticBtns = document.querySelectorAll(".side-buttons .circle-btn");
     var magnetRadius = 80;

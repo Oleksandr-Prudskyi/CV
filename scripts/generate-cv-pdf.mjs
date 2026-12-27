@@ -1,7 +1,9 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { addNonBreakingSpaces } from "./non-breaking-spaces.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const sourceHtml = resolve(projectRoot, "public", "Oleksandr_Prudskyi.print-cv.html");
@@ -29,6 +31,13 @@ if (!existsSync(sourceHtml)) {
 if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
 
 const sourceUrl = pathToFileURL(sourceHtml).href;
+const tempDir = mkdtempSync(join(tmpdir(), "cv-pdf-"));
+const tempHtml = join(tempDir, "cv.html");
+const printHtml = addNonBreakingSpaces(readFileSync(sourceHtml, "utf-8")).replace(
+  "<head>",
+  `<head><base href="${sourceUrl}" />`,
+);
+writeFileSync(tempHtml, printHtml);
 
 const args = [
   "--headless=new",
@@ -38,7 +47,7 @@ const args = [
   "--run-all-compositor-stages-before-draw",
   "--virtual-time-budget=10000",
   `--print-to-pdf=${outputPdf}`,
-  sourceUrl,
+  pathToFileURL(tempHtml).href,
 ];
 
 console.log(`Rendering: ${sourceUrl}`);
@@ -48,6 +57,7 @@ console.log(`Browser:   ${browserExe}`);
 const child = spawn(browserExe, args, { stdio: "inherit" });
 
 child.on("exit", (code) => {
+  rmSync(tempDir, { recursive: true, force: true });
   if (code !== 0) {
     console.error(`Browser exited with code ${code}`);
     process.exit(code ?? 1);
